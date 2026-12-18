@@ -108,3 +108,16 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 #modalBody .money-entry-field input{display:block;width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;box-sizing:border-box;padding:10px 12px;border-radius:10px;font-size:16px;appearance:none;-webkit-appearance:none}
 #modalBody .money-entry-field input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 @media(max-width:700px){.income-tabs{gap:7px;max-width:none}.income-tabs button{min-height:52px;font-size:17px;padding:13px 8px;border-radius:13px}}
+
+/* Keep expense category names readable: line breaks only at spaces. */
+.expense-table th:first-child{width:152px;min-width:152px;max-width:none;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.35;padding-right:10px}
+@media(max-width:700px){.expense-table th:first-child{width:144px;min-width:144px;max-width:none;padding-right:9px}}
+
+/* Add individual purchases without changing the existing total by hand. */
+.expense-cell{display:flex;align-items:center;gap:4px;min-width:102px}
+.expense-cell .expense-input{flex:1;min-width:60px;max-width:none;width:100%}
+.expense-plus{flex:0 0 34px;width:34px;height:44px;border:1px solid var(--line);border-radius:8px;background:#46523e;color:var(--fg);font-size:22px;line-height:1;display:grid;place-items:center;padding:0}
+.expense-plus:hover,.expense-plus:focus-visible{background:var(--accent);color:#293025}
+.expense-add-context{display:grid;gap:4px}
+.expense-add-context small{font-size:13px;color:var(--muted)}
+@media(max-width:700px){.expense-cell{min-width:102px}.expense-plus{flex-basis:34px}}
