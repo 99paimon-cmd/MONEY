@@ -131,3 +131,12 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 .expense-detail-row small{display:block;color:var(--muted);font-size:12px}
 .expense-detail-row strong{white-space:nowrap;font-variant-numeric:tabular-nums}
 .expense-detail-row:hover{background:#394435}
+
+.transfer-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.transfer-total span{font-size:13px;color:var(--muted)}
+.transfer-total strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cardhead button[data-action="add-transfer"]{font-size:13px;padding:8px 11px;min-height:36px}
+.income-list .income-record .info strong{overflow-wrap:anywhere}
+
+.annual-summary .settingrow{justify-content:space-between;font-variant-numeric:tabular-nums}
+.annual-summary .settingrow>strong:last-child{white-space:nowrap;font-size:17px}
