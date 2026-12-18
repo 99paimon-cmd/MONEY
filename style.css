@@ -3,3 +3,53 @@
 
 /* MONEY wordmark */
 .brand{flex-direction:column;align-items:flex-start;gap:7px}.brand img{display:block;width:158px;max-width:100%;height:auto;border-radius:8px}.brand small{margin-top:0}.mobilebrand img{display:block;width:116px;height:auto;border-radius:6px}.mobilebrand{align-items:center}
+
+/* Income, weekly expense entry and calendar */
+.income-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.expense-metrics,.saving-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.income-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.income-entry{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px;display:grid;gap:12px;min-width:0}
+.income-entry-title{display:flex;align-items:center;justify-content:space-between;min-height:32px}
+.income-entry label{display:grid;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.income-entry label input{width:100%;min-width:0}
+.income-entry .primary{justify-self:stretch}
+.small-ghost{width:30px;height:30px;font-size:16px}
+.saving-summary{margin-bottom:13px}
+.savings-actions{justify-content:flex-end}
+.week-select{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.week-tab{flex:1;min-width:75px;border:1px solid var(--line);border-radius:10px;padding:9px 5px;color:var(--muted);font-size:13px;line-height:1.2;font-weight:650}
+.week-tab small{display:block;font-size:11px;margin-top:3px;color:inherit}
+.week-tab.active{background:var(--accent);border-color:var(--accent);color:#293025}
+.week-range{font-size:13px;color:var(--muted);margin:14px 0 8px}
+.week-scroll{overflow:auto;max-width:100%;position:relative;scrollbar-color:#717b68 #30382d}
+.expense-table{min-width:790px;width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.expense-table th,.expense-table td{padding:9px 5px;text-align:center;vertical-align:middle;white-space:nowrap}
+.expense-table thead th{font-weight:650}
+.expense-table thead th small{display:block;font-size:11px}
+.expense-table th:first-child{position:sticky;left:0;z-index:1;background:var(--card);text-align:left;min-width:124px;max-width:150px;white-space:normal;overflow-wrap:anywhere;padding-right:10px;box-shadow:2px 0 0 var(--line)}
+.expense-table tbody th{color:var(--fg);font-weight:550;font-size:13px}
+.expense-table input{width:100%;min-width:60px;max-width:105px;border:1px solid var(--line);border-radius:8px;padding:10px 5px;text-align:center;background:#293127;color:var(--fg);font-size:14px;appearance:textfield;-moz-appearance:textfield}
+.expense-table input::-webkit-outer-spin-button,.expense-table input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.expense-table input::placeholder{color:#8e9786}
+.expense-table input:focus{border-color:var(--accent);background:#394435}
+.expense-table .outside-day{color:#778273}
+.expense-table .row-total,.expense-table .weekly-total td{font-weight:650;color:var(--accent)}
+.expense-table .weekly-total th,.expense-table .weekly-total td{border-bottom:0}
+.grid-hint{margin-top:12px;font-size:13px}
+.calendar .dayamt{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .income-entries{grid-template-columns:1fr}
+ .income-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .income-metrics .metric:last-child{grid-column:1/-1}
+ .saving-summary,.expense-metrics{gap:8px}
+ .week-select{gap:4px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px}
+ .week-tab{min-width:63px;font-size:11px;padding:8px 4px;flex:1 0 auto}
+ .weekly-card{padding:12px}
+ .expense-table{min-width:735px}
+ .expense-table th:first-child{min-width:108px;max-width:108px}
+ .expense-table th,.expense-table td{padding:8px 4px}
+ .expense-table input{font-size:16px;min-width:58px}
+ .calendar .dayamt{font-size:11px}
+}
+.weekly-summary .settingrow{justify-content:space-between}
+.calendar .day .dayamt{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.15}
