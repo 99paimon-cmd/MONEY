@@ -140,3 +140,30 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 
 .annual-summary .settingrow{justify-content:space-between;font-variant-numeric:tabular-nums}
 .annual-summary .settingrow>strong:last-child{white-space:nowrap;font-size:17px}
+
+/* Keep the weekday/date row visible while scrolling expense categories. */
+.week-scroll{max-height:min(65vh,520px);max-height:min(65dvh,520px);overflow:auto;overscroll-behavior:contain}
+.expense-table thead th{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.expense-table thead th:first-child{z-index:4;box-shadow:2px 0 0 var(--line),0 1px 0 var(--line)}
+/* Editable savings totals and full, unbroken amounts in reports. */
+.saving-edit-metric{text-align:left;cursor:pointer;min-width:0}
+.saving-edit-metric .label{justify-content:space-between}
+.saving-edit-metric:hover{filter:brightness(1.09)}
+.income-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.report-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.report-metric,.monthlink,.annual-summary{container-type:inline-size;min-width:0}
+.fit-money{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums;font-size:14px;font-size:clamp(9px,var(--fit-money),18px);letter-spacing:-.25px}
+.report-metric strong{white-space:nowrap;overflow-wrap:normal}
+.report-metric strong .fit-money{font-size:18px;font-size:clamp(10px,var(--fit-money),22px)}
+.month-stat{display:grid;gap:1px;margin-top:8px;min-width:0}
+.month-stat small{color:var(--muted);font-size:12px}
+.monthlink .month-stat .fit-money{font-weight:650}
+.annual-summary .settingrow strong:last-child .fit-money{font-size:16px;font-size:clamp(10px,var(--fit-money),17px)}
+@media(max-width:700px){
+ .week-scroll{max-height:58vh;max-height:58dvh}
+ .income-metrics,.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .income-metrics .metric:last-child{grid-column:auto}
+ .report-metrics .metric:first-child{grid-column:1/-1}
+ .yeargrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+ .monthlink{padding:10px}
+}
