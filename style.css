@@ -272,3 +272,35 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 .annual-expenses-table td.annual-category-right{font-weight:400;font-size:inherit;text-align:left;padding:10px}
 .annual-expenses-table th.annual-category-right{font-weight:500;font-size:inherit;text-align:left;padding:10px}
 .annual-expenses-table .annual-total,.annual-expenses-table .annual-total-row th{color:#FFE08A;font-weight:700}
+
+/* Yearly savings overview: an editable all-time balance and twelve months. */
+.savings-overall{margin-bottom:13px}
+.savings-overall .metric{display:block;width:100%;text-align:left}
+.savings-overall .label{font-size:clamp(18px,3vw,23px);font-weight:750}
+.savings-overall .metric strong{font-size:clamp(26px,4vw,36px)}
+.savings-year-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.savings-month-card{min-width:0;container-type:inline-size;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.savings-month-amount{display:grid;gap:8px;width:100%;min-width:0;padding:13px 14px;text-align:left}
+.savings-month-label{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;line-height:1.2}
+.savings-month-label>span{font-size:14px;color:var(--muted)}
+.savings-month-amount>strong{display:block;min-width:0;white-space:nowrap;line-height:1.3}
+.savings-month-amount>strong .fit-money{font-size:18px;font-size:min(21px,var(--fit-money));font-weight:750}
+.savings-month-records{display:block;width:100%;min-height:36px;border-top:1px solid #ffffff20;color:var(--muted);font-size:12px}
+.savings-month-amount:hover,.savings-month-records:hover{background:#ffffff09}
+.savings-actions{gap:8px;flex-wrap:wrap}
+@media(max-width:700px){
+ .savings-year-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .savings-month-card{border-radius:13px}
+ .savings-month-amount{padding:10px 11px;gap:6px}
+ .savings-month-label{font-size:15px}
+ .savings-month-amount>strong .fit-money{font-size:min(18px,var(--fit-money))}
+}
+
+/* The green cell surfaces are 80% opaque; foregrounds stay fully opaque. */
+:root{--card:rgba(78,94,72,.8);--card2:rgba(91,106,82,.8)}
+.metric.hero{background:rgba(171,180,156,.8)}
+.monthlink,.expense-table input,.expense-day-button,.expense-detail-total{background:var(--card2)}
+.calendar .day{background:var(--card2)}
+.calendar .day.selected,.monthlink:hover,.expense-table input:focus{background:rgba(104,121,93,.8)}
+/* Sticky headings stay opaque at the equivalent blended colour for readability. */
+.expense-table th:first-child,.expense-table thead th,.readonly-expense-table thead th,.expense-day-sticky{background:#475343}
