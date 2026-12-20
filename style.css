@@ -271,7 +271,7 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 /* Annual category labels have the same appearance on both edges. */
 .annual-expenses-table td.annual-category-right{font-weight:400;font-size:inherit;text-align:left;padding:10px}
 .annual-expenses-table th.annual-category-right{font-weight:500;font-size:inherit;text-align:left;padding:10px}
-.annual-expenses-table .annual-total,.annual-expenses-table .annual-total-row th{color:#FFE08A;font-weight:700}
+.annual-expenses-table .annual-total,.annual-expenses-table .annual-total-row th{color:var(--save);font-weight:700}
 
 /* Yearly savings overview: an editable all-time balance and twelve months. */
 .savings-overall{margin-bottom:13px}
@@ -296,11 +296,16 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
  .savings-month-amount>strong .fit-money{font-size:min(18px,var(--fit-money))}
 }
 
-/* The green cell surfaces are 80% opaque; foregrounds stay fully opaque. */
-:root{--card:rgba(78,94,72,.8);--card2:rgba(91,106,82,.8)}
-.metric.hero{background:rgba(171,180,156,.8)}
-.monthlink,.expense-table input,.expense-day-button,.expense-detail-total{background:var(--card2)}
+/* The green cell surfaces are 60% opaque; foregrounds stay fully opaque. */
+:root{--card:rgba(78,94,72,.6);--card2:rgba(91,106,82,.6)}
+.metric.hero{background:rgba(171,180,156,.6);color:#0a0c09}
+.metric.hero .label,.metric.hero .muted{color:#0a0c09}
+.expense-table input,.expense-day-button,.expense-detail-total{background:var(--card2)}
 .calendar .day{background:var(--card2)}
-.calendar .day.selected,.monthlink:hover,.expense-table input:focus{background:rgba(104,121,93,.8)}
+.calendar .day.selected,.expense-table input:focus{background:rgba(104,121,93,.6)}
 /* Sticky headings stay opaque at the equivalent blended colour for readability. */
-.expense-table th:first-child,.expense-table thead th,.readonly-expense-table thead th,.expense-day-sticky{background:#475343}
+.expense-table th:first-child,.expense-table thead th,.readonly-expense-table thead th,.expense-day-sticky{background:#3f483a}
+
+/* Monthly report cards are darker than their enclosing summary. */
+.yeargrid .monthlink{background:rgba(53,65,49,.6)}
+.yeargrid .monthlink:hover,.yeargrid .monthlink:focus-visible{background:rgba(61,73,56,.6)}
