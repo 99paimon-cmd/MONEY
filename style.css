@@ -248,3 +248,14 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
 }
 .readonly-expense-table thead th{position:sticky;top:0;z-index:2}
 .readonly-expense-table thead th:first-child{position:sticky;top:0;z-index:2}
+
+/* Larger, high-contrast summary headings. */
+.income-metrics .metric>.label,.report-metrics .grouped-metric>.label{font-size:20px;font-weight:750;color:#fff;line-height:1.2}
+.readonly-expense-table tbody th{font-size:11px}
+.calendar-month-total{display:flex;flex-direction:column;gap:8px}
+.calendar-month-total>strong{font-size:clamp(23px,3vw,30px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.annual-expenses-table .annual-category-right{text-align:left;padding-left:12px;white-space:nowrap;font-weight:600}
+@media(max-width:700px){
+ .income-metrics .metric>.label,.report-metrics .grouped-metric>.label{font-size:18px}
+ .readonly-expense-table tbody th{font-size:9px}
+}
