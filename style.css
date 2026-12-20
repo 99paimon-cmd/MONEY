@@ -214,3 +214,37 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
  .expense-day-scroll{max-height:58vh;max-height:58dvh}
  .expense-day-row{grid-template-columns:minmax(0,1fr) minmax(120px,145px)}
 }
+
+/* Read-only weekly overview: all days and totals fit the available width. */
+.readonly-week-wrap{width:100%;max-width:100%;overflow:visible}
+.expense-table.readonly-expense-table{table-layout:fixed;width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+.readonly-expense-table .readonly-category-col{width:25%}
+.readonly-expense-table .readonly-total-col{width:11%}
+.readonly-expense-table th,.readonly-expense-table td{padding:9px 3px;text-align:right;font-size:12px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.readonly-expense-table th:first-child{width:auto;min-width:0;max-width:none;position:static;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none;box-shadow:none;padding-right:4px}
+.readonly-expense-table thead th{position:static;background:var(--card);text-align:center;box-shadow:0 1px 0 var(--line)}
+.readonly-expense-table thead th small{font-size:10px;white-space:nowrap}
+.readonly-expense-table .expense-number{font-variant-numeric:tabular-nums}
+.readonly-expense-table .row-total,.readonly-expense-table .weekly-total td{font-weight:700}
+.readonly-expense-table tbody th{font-size:12px}
+/* Consistent typography in monthly cards; slightly larger receipts. */
+.month-stat-value .fit-money{font-size:12px;letter-spacing:-.25px}
+.month-stat-primary small{font-weight:700;font-size:12px}
+.month-stat-primary .month-stat-value .fit-money{font-size:14px;font-weight:720}
+.income-metrics .metric>.label{font-size:16px;font-weight:700;line-height:1.25}
+@media(max-width:700px){
+ .readonly-week-card{padding:10px 6px}
+ .readonly-expense-table .readonly-category-col{width:27%}
+ .readonly-expense-table .readonly-total-col{width:10%}
+ .readonly-expense-table th,.readonly-expense-table td{padding:8px 1px;font-size:9px;line-height:1.25}
+ .readonly-expense-table th:first-child{padding:8px 2px 8px 1px}
+ .readonly-expense-table tbody th{font-size:10px}
+ .readonly-expense-table thead th small{font-size:8px;letter-spacing:-.4px}
+ .month-stat-value .fit-money{font-size:10px}
+ .month-stat-primary small{font-size:11px}
+ .month-stat-primary .month-stat-value .fit-money{font-size:12px}
+ .yeargrid.wide-amounts{grid-template-columns:1fr}
+ .income-metrics .metric>.label{font-size:15px}
+}
+.readonly-expense-table thead th{position:sticky;top:0;z-index:2}
+.readonly-expense-table thead th:first-child{position:sticky;top:0;z-index:2}
