@@ -1,1 +1,1 @@
-{"name":"MONEY","short_name":"MONEY","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#252b24","theme_color":"#252b24","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{"name":"MONEY","short_name":"MONEY","lang":"ru","start_url":"./","scope":"./","display":"standalone","background_color":"#292625","theme_color":"#292625","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
