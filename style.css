@@ -167,3 +167,50 @@ html,body,button,a,input,select,textarea,dialog,.week-scroll,.tablewrap,.week-se
  .yeargrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
  .monthlink{padding:10px}
 }
+
+/* Related totals in one card; each amount remains readable. */
+.income-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grouped-metric{container-type:inline-size;min-width:0}
+.grouped-metric .grouped-values{display:grid;gap:8px;margin-top:10px}
+.grouped-value{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:6px}
+.grouped-value>span{font-size:13px;color:var(--muted)}
+.grouped-value>strong{margin:0;text-align:right;container-type:inline-size;min-width:0;white-space:nowrap;overflow-wrap:normal}
+.grouped-value>strong .fit-money{font-size:15px;font-size:clamp(9px,var(--fit-money),17px)}
+/* Compact monthly summary: one line per metric, no wrapped amounts. */
+.monthlink{padding:10px 12px}
+.monthlink>strong{margin-bottom:4px}
+.month-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4px;align-items:center;margin-top:4px;line-height:1.2}
+.month-stat small{font-size:11px;white-space:nowrap}
+.month-stat-value{container-type:inline-size;min-width:0;text-align:right}
+.month-stat-value .fit-money{font-size:12px;font-size:clamp(8px,var(--fit-money),14px)}
+/* Mobile-friendly entry by weekday, with the original weekly table available. */
+.expense-mode{margin:0 0 14px;max-width:420px}
+.expense-day-scroll{max-height:min(65vh,560px);max-height:min(65dvh,560px);overflow-y:auto;overscroll-behavior:contain}
+.expense-day-sticky{position:sticky;top:0;z-index:2;background:var(--card);padding:0 0 8px}
+.expense-day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.expense-day-button{min-width:0;padding:9px 2px;background:#293127;border:1px solid var(--line);border-radius:9px;display:grid;gap:3px;line-height:1.2}
+.expense-day-button small{font-size:11px;color:var(--muted)}
+.expense-day-button strong{font-size:12px;white-space:nowrap}
+.expense-day-button.active{background:var(--accent);color:#293025;border-color:var(--accent)}
+.expense-day-button.active small{color:inherit}
+.expense-day-total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0 2px;font-size:13px}
+.expense-day-total strong{color:var(--accent);white-space:nowrap}
+.expense-day-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,145px);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.expense-day-row>strong{font-size:14px;overflow-wrap:normal;word-break:normal;hyphens:none}
+.expense-day-row .expense-cell{min-width:0}
+.expense-day-row input{min-width:0;width:100%;font-size:16px;text-align:right;padding:10px 8px;appearance:textfield;-moz-appearance:textfield}
+.expense-day-row input::-webkit-outer-spin-button,.expense-day-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.expense-day-row .expense-plus{width:44px;flex-basis:44px}
+@media(max-width:700px){
+ .income-metrics,.report-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .income-metrics .grouped-metric,.report-metrics .grouped-metric{grid-column:1/-1}
+ .report-metrics .metric:first-child{grid-column:auto}
+ .report-metrics .grouped-metric{grid-row:1}
+ .yeargrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}
+ .monthlink{padding:9px}
+ .month-stat{gap:3px}
+ .month-stat small{font-size:10px}
+ .expense-mode{max-width:none}
+ .expense-day-scroll{max-height:58vh;max-height:58dvh}
+ .expense-day-row{grid-template-columns:minmax(0,1fr) minmax(120px,145px)}
+}
